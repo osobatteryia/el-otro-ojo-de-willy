@@ -152,7 +152,7 @@ const Fase8=(()=>{
     if(g.est==='muere'){if(++g.tm>90)f.pierde=g;return}
     let e=ent[i];const nada={x:0,arriba:false,abajo:false,saltaP:false,xP:false};
     if(g===s&&ja.est==='baja')e=nada;
-    if(g.carga){const baja=e.abajo&&!g.bajaba;if(baja||e.saltaP)suelta();e={...e,abajo:false,arriba:false,saltaP:false}}
+    if(g.carga){const baja=e.abajo&&!g.bajaba;if(baja||e.saltaP||e.saltoP)suelta();e={...e,abajo:false,arriba:false,saltaP:false,salta:false,saltoP:false}}
     g.bajaba=ent[i].abajo;const antes=g.est==='cuelga'?g.ref:null;g.paso(e,f);
     if(g.est==='cuelga'&&g.ref!==antes)tira(g.ref,g);
     if(g.carga&&g.est!=='suelo')suelta()});

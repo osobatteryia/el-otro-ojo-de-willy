@@ -10,6 +10,8 @@ Juego de plataformas y acertijos para dos personajes, al estilo de los juegos de
 | | Un jugador | Dos jugadores |
 |---|---|---|
 | Mover, saltar y trepar | Flechas o WASD | Primer personaje: flechas · Segundo: WASD |
+| Saltar en la pantalla táctil | Botón **Saltar** (la cruceta hacia arriba solo trepa y usa cosas) | |
+| Saltar con mando | Botón A (arriba solo trepa) | |
 | Cambiar de personaje | Espacio | (no hace falta) |
 | Pausa / sonido | P / M | P / M |
 

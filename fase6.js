@@ -113,7 +113,7 @@ const Fase6=(()=>{
    else f.goonies.forEach((g,i)=>{
     if(g.est==='muere'){if(++g.tm>90)f.pierde=g;return}
     let e=ent[i];
-    if(g.carga){const baja=e.abajo&&!g.bajaba;if(baja||e.saltaP)suelta();e={...e,abajo:false,arriba:false,saltaP:false}}
+    if(g.carga){const baja=e.abajo&&!g.bajaba;if(baja||e.saltaP||e.saltoP)suelta();e={...e,abajo:false,arriba:false,saltaP:false,salta:false,saltoP:false}}
     g.bajaba=ent[i].abajo;g.paso(e,f);
     if(g.carga&&g.est!=='suelo'){rompe(g.carga);g.carga=null}});
 

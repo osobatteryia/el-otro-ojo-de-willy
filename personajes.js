@@ -144,7 +144,11 @@ class Goonie{
      const q=cerca(m.escaleras,s=>Math.abs(s.x-this.x)<=3&&this.y===s.y1);
      if(q&&q.puede&&!q.puede(this)){m.cerrada?.(q,this);return}
      if(q){this.est='escalera';this.ref=q;this.x=q.x;this.y-=.5;return}
-     if(e.saltaP){if(m.usa?.(this,e))return;this.est='aire';this.vy=-SALTO;this.vx=e.x*PASO;this.suelo=this.y;if(e.x)this.mira=e.x;Sonido.toca('salto');return}
+    }
+    /* arriba trepa y usa cosas; solo el botón Saltar (o la flecha del teclado) salta */
+    if(e.saltaP||e.saltoP){
+     if(m.usa?.(this,e))return;
+     if(e.saltoP){this.est='aire';this.vy=-SALTO;this.vx=e.x*PASO;this.suelo=this.y;if(e.x)this.mira=e.x;Sonido.toca('salto');return}
     }
    }
    if(e.x){this.mira=e.x;this.mueve=true;this.t++;const v=(agachado?PASO*.75:PASO)*(m.cuesta?.(e.x,this)??1);if(this.anda(e.x*v,m))m.choca?.(this);if(this.t%16===0)Sonido.toca('paso')}

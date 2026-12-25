@@ -90,10 +90,10 @@ const Fase5=(()=>{
   function rema(g,e){
    if(g.est!=='suelo'||!enBalsa(g))return e;
    /* con el lago a medias la balsa no se mueve, pero de ella se puede bajar */
-   if(f.nivel>LLENO+14){if(e.x&&g===mikey)no('Falta agua. Arriba: a la escalera');return g===mikey&&e.saltaP?{...e,x:0,xP:false}:e}
-   const d=e.x,tope=d<0?balsa.x<=X.izq:balsa.x>=X.der;if(!d&&!e.saltaP)return e;
+   if(f.nivel>LLENO+14){if(e.x&&g===mikey)no('Falta agua. Arriba: a la escalera');return g===mikey&&(e.saltaP||e.saltoP)?{...e,x:0,xP:false}:e}
+   const d=e.x,tope=d<0?balsa.x<=X.izq:balsa.x>=X.der;if(!d&&!(e.saltaP||e.saltoP))return e;
    if(d&&(tope||(g.x-balsa.x)*d<-2))return e;
-   if(e.saltaP)return {...e,x:0,xP:false};
+   if((e.saltaP||e.saltoP))return {...e,x:0,xP:false};
    const n=Math.max(X.izq,Math.min(X.der,balsa.x+d*REMO)),dx=n-balsa.x;balsa.x=n;for(const o of f.goonies)if(o.est==='suelo'&&enBalsa(o))o.x+=dx;
    g.mira=d;g.t++;if(f.t%26===0)Sonido.toca('burbuja');return {...e,x:0,xP:false}}
 

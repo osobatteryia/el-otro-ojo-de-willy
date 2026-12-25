@@ -151,11 +151,11 @@ const Fase7=(()=>{
    if(f.fin){f.fin++;f.boca=Math.max(0,f.boca-(f.fin>24?.05:0));if(f.fin===46)for(const g of f.goonies)g.est='fuera';if(f.fin>52&&f.fin%16===0){const n=NOTAS[(f.fin/16|0)%3];f.luz=n;f.luzT=12;f.camp[n]=60;Sonido.toca(SUENA[n])}if(f.fin===60)di('DATA: ¡No muerde! ¡Es un ascensor!',150);if(f.fin>190)f.ganada=true}
    else f.goonies.forEach((g,i)=>{
     if(g.est==='muere'){if(++g.tm>90)f.pierde=g;return}
-    const e=ent[i],antes=g.est;g.ajeno=f.solo<0||f.solo===i?0:(g.ajeno||0)+1;if(!e.abajo)g.sigue=false;if(g.gracia>0&&g.est==='tunel')g.gracia--;if(g.est==='tunel'){gatea(g);return}if(e.saltaP)g.pide=16;else if(g.pide>0)g.pide--;if(g.empuja>0)g.empuja--;
+    const e=ent[i],antes=g.est;g.ajeno=f.solo<0||f.solo===i?0:(g.ajeno||0)+1;if(!e.abajo)g.sigue=false;if(g.gracia>0&&g.est==='tunel')g.gracia--;if(g.est==='tunel'){gatea(g);return}if(e.saltaP||e.saltoP)g.pide=16;else if(g.pide>0)g.pide--;if(g.empuja>0)g.empuja--;
     /* tras un bote se puede dirigir el vuelo */
     if(g.est==='aire'&&g.bota>0&&e.x)g.vx=entre(-PASO,PASO,g.vx+e.x*.08);
     if(!e.arriba&&!e.abajo)g.descansa=false;g.paso(e,f);g.apoya=g.empuja>0;if(antes==='escalera'&&g.est==='suelo'&&g.y===PL.organo)g.descansa=true;
-    if(antes==='aire'&&g.est==='suelo'){if(lona(g)&&(e.arriba||g.pide>0)&&!e.abajo)bota(g,e.x);else g.bota=0}else if(g.est!=='aire')g.bota=0});
+    if(antes==='aire'&&g.est==='suelo'){if(lona(g)&&(e.arriba||e.salta||g.pide>0)&&!e.abajo)bota(g,e.x);else g.bota=0}else if(g.est!=='aire')g.bota=0});
 
    /* cuerdas: solo a Andy le suenan; y mientras alguien cuelga, su puente aguanta */
    for(const n of NOTAS){const c=cuerda[n];if(c.de&&c.de!==c.era){if(c.de===andy){nota(n);if(n==='azul')unaVez('azul','El puente azul aguanta si no la suelta',230)}else no('DATA: A mí no me suena. ¡Andy!')}c.era=c.de}

@@ -194,13 +194,14 @@ const Mandos=(()=>{
   if(['Enter','Space','KeyZ'].includes(e.code))cola.accion++;
   alTeclear(e.code)});
  addEventListener('keyup',e=>t.delete(e.code));addEventListener('blur',()=>t.clear());
- const teclas=([i,d,a,b])=>({x:(t.has(d)?1:0)-(t.has(i)?1:0),arriba:t.has(a),abajo:t.has(b)});
- const junta=(...l)=>({x:Math.sign(l.reduce((s,e)=>s+e.x,0)),arriba:l.some(e=>e.arriba),abajo:l.some(e=>e.abajo)});
+ /* teclado: la flecha arriba sigue saltando (no hay otra tecla libre); en la pantalla y en el mando, saltar es un botón aparte */
+ const teclas=([i,d,a,b])=>({x:(t.has(d)?1:0)-(t.has(i)?1:0),arriba:t.has(a),salta:t.has(a),abajo:t.has(b)});
+ const junta=(...l)=>({x:Math.sign(l.reduce((s,e)=>s+e.x,0)),arriba:l.some(e=>e.arriba),salta:l.some(e=>e.salta),abajo:l.some(e=>e.abajo)});
  function pads(){const r=[{x:0},{x:0}];[...(navigator.getGamepads?.()||[])].filter(Boolean).slice(0,2).forEach((g,i)=>{const b=n=>!!g.buttons[n]?.pressed,[x=0,y=0]=g.axes;
-   r[i]={x:x<-.5||b(14)?-1:x>.5||b(15)?1:0,arriba:y<-.6||b(12)||b(0),abajo:y>.6||b(13)};
+   r[i]={x:x<-.5||b(14)?-1:x>.5||b(15)?1:0,arriba:y<-.6||b(12),salta:b(0),abajo:y>.6||b(13)};
    const c=b(1)||b(2),a=b(0)||b(9);if(c&&!padAntes[i].c)cola.cambia++;if(a&&!padAntes[i].a)cola.accion++;padAntes[i]={c,a}});return r}
- const flancos=(e,i)=>{const a=antes[i],r={...e,saltaP:e.arriba&&!a.arriba,xP:e.x!==0&&e.x!==a.x};antes[i]=e;return r};
- function lee(dos){const [p1,p2]=pads(),tac={x:tactil.x,arriba:tactil.arriba||tactil.salto,abajo:tactil.abajo};
+ const flancos=(e,i)=>{const a=antes[i],r={...e,saltaP:e.arriba&&!a.arriba,saltoP:e.salta&&!a.salta,xP:e.x!==0&&e.x!==a.x};antes[i]=e;return r};
+ function lee(dos){const [p1,p2]=pads(),tac={x:tactil.x,arriba:tactil.arriba,salta:tactil.salto,abajo:tactil.abajo};
   if(dos)return [flancos(junta(teclas(FLE),p1,tac),0),flancos(junta(teclas(WASD),p2),1)];
   return [flancos(junta(teclas(FLE),teclas(WASD),p1,p2,tac),0)]}
  const saca=k=>{const v=cola[k]>0;cola[k]=0;return v};
