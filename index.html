@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Otro Ojo de Willy</title>
+<meta name="claude:search" content="Videojuego de plataformas y puzles al estilo de los ordenadores Atari de 8 bits, con cuatro colores y píxel ancho. Se controla a dos amigos que cooperan en cada fase: escapar de un museo cerrado distrayendo al vigilante, sacar la llave de la bodega inundada de un barco pirata para que zarpe, tapar sus vías de agua inclinándolo en plena tormenta, guiar balas de cañón que tocan campanas para derribar un portón, vaciar un lago para que la cascada se lleve a la medusa gigante que lo guarda, guiar rocas que ruedan por un pueblo vacío para tocar la campana, encerrar a su dueña y romper la salida del pozo, tocar campanas en un teatro enterrado para que un ave ponga huevos de piedra y despertar con ellos a un arlequín gigante, o llevar con espejos la luz de un faro hasta su lente, con un contrapeso que atrapa al guardián. Se juega con cruceta táctil, teclado o mando, a uno o dos jugadores.">
+<meta name="theme-color" content="#1a0c36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Otro Ojo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--n:#040404;--b:#dedad4;--v:#5224a8;--r:#7a260e;--vo:#1a0c36}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--vo);color:var(--b);font:600 16px/1.3 ui-rounded,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ display:grid;grid-template:"p p" auto "o o" auto "c b" 1fr/1fr 1fr}
+[hidden]{display:none!important}
+#visor{grid-area:p;background:var(--n);display:grid;place-items:center;position:relative;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:5/3;max-height:60vh;object-fit:contain}
+button{font:inherit;color:var(--b);background:var(--n);border:2px solid var(--v);border-radius:10px;min-height:44px;padding:0 16px;touch-action:manipulation;cursor:pointer}
+button:active,button.on{background:var(--b);color:var(--n);border-color:var(--b)}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#opciones{grid-area:o;display:flex;gap:8px;justify-content:center;padding:10px 12px}
+#opciones button{font-size:14px}
+#cruz{grid-area:c;place-self:center;width:min(45vw,196px,36vh);aspect-ratio:1;touch-action:none}
+#cruz svg{width:100%;height:100%;display:block;pointer-events:none}
+#cruz[data-d="7"] .d0,#cruz[data-d="0"] .d0,#cruz[data-d="1"] .d0,#cruz[data-d="1"] .d2,#cruz[data-d="2"] .d2,#cruz[data-d="3"] .d2,#cruz[data-d="3"] .d4,#cruz[data-d="4"] .d4,#cruz[data-d="5"] .d4,#cruz[data-d="5"] .d6,#cruz[data-d="6"] .d6,#cruz[data-d="7"] .d6{fill:var(--b)}
+#botones{grid-area:b;place-self:center;position:relative;width:min(45vw,190px,36vh);aspect-ratio:1}
+#botones button{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;padding:0;font-size:clamp(13px,3.6vw,16px);touch-action:none;border-width:3px}
+#saltar{right:0;top:0;background:var(--r);border-color:var(--b)}#cambiar{left:0;bottom:0;background:var(--v);border-color:var(--b)}
+#pausa{position:absolute;inset:0;background:#040404d9;display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:10px;align-content:center;justify-content:center;padding:8px}
+#pausa button{min-height:52px;padding:0 8px;font-size:15px}
+@media(orientation:landscape){
+ body{grid-template:"c p b" 1fr "o p b" auto/minmax(120px,1fr) auto minmax(120px,1fr)}
+ #visor{height:100%}canvas{width:auto;height:100vh;height:100dvh;max-height:none;max-width:calc(100vw - 290px)}
+ #cruz,#botones{width:min(100% - 14px,180px)}#botones button{font-size:clamp(12px,1.8vw,15px)}
+ #opciones{flex-wrap:wrap;padding:4px 6px 10px}#opciones button{padding:0 8px;font-size:12px}
+}
+@media(hover:hover) and (pointer:fine){
+ #cruz,#botones{display:none}body{grid-template:"p" 1fr "o" auto/1fr}#visor{height:100%}canvas{width:100%;height:100%;max-height:calc(100vh - 66px);max-width:100%}
+}
+</style>
+</head>
+<body>
+<main id="visor"><canvas id="tv" width="1280" height="768" role="img" aria-label="Pantalla del juego"></canvas>
+ <div id="pausa" role="dialog" aria-label="Pausa" hidden><button id="seguir">Seguir</button><button id="repetir">Repetir la fase</button><button id="elegir">Elegir fase</button><button id="salir">Volver al título</button></div>
+</main>
+<div id="opciones"><button id="bPausa">Pausa</button><button id="bSonido">Sonido: sí</button></div>
+<div id="cruz" role="application" aria-label="Cruceta: mover, saltar y trepar" data-d="-1"><svg viewBox="0 0 200 200"><path d="M70 8h60v62h62v60h-62v62H70v-62H8V70h62z" fill="#040404" stroke="#5224a8" stroke-width="5" stroke-linejoin="round"/><g fill="#5224a8"><path class="d6" d="M100 22l20 30H80z"/><path class="d2" d="M100 178l20-30H80z"/><path class="d4" d="M22 100l30-20v40z"/><path class="d0" d="M178 100l-30-20v40z"/></g></svg></div>
+<div id="botones"><button id="saltar">Saltar</button><button id="cambiar">Cambiar</button></div>
+<script src="motor.js"></script>
+<script src="personajes.js"></script>
+<script src="fase1.js"></script>
+<script src="fase2.js"></script>
+<script src="fase3.js"></script>
+<script src="fase4.js"></script>
+<script src="cueva.js"></script>
+<script src="fase5.js"></script>
+<script src="fase6.js"></script>
+<script src="fase7.js"></script>
+<script src="fase8.js"></script>
+<script src="historia.js"></script>
+<script src="principal.js"></script>
+<script>/* en su propia página, el juego se guarda para abrirse sin conexión */
+if('serviceWorker' in navigator&&isSecureContext&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

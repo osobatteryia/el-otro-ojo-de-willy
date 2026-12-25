@@ -1,0 +1,17 @@
+{
+ "name": "El Otro Ojo de Willy",
+ "short_name": "Otro Ojo",
+ "description": "Plataformas y acertijos para dos personajes, al estilo de los juegos de Atari de 1985.",
+ "lang": "es",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1a0c36",
+ "theme_color": "#1a0c36",
+ "icons": [
+  {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
